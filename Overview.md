@@ -2,16 +2,16 @@
 
 1. django app.
 
-![django councilmatic](img/django-councilmatic.png)
+![django councilmatic](https://github.com/datamade/la-metro-councilmatic/tree/master/lametro/static/images/wiki/django-councilmatic.png)
 
 2. upstream api.
 
-![upstream scrapers](img/upstream-scrapers.png)
+![upstream scrapers](https://github.com/datamade/la-metro-councilmatic/tree/master/lametro/static/images/wiki/upstream-scrapers.png)
 
 3. import data pipeline.
 
-![import data pipeline](img/import-data-pipeline.png)
+![import data pipeline](https://github.com/datamade/la-metro-councilmatic/tree/master/lametro/static/images/wiki/import-data-pipeline.png)
 
 4. search.
 
-![search](img/search-stack.png)
+![search](https://github.com/datamade/la-metro-councilmatic/tree/master/lametro/static/images/wiki/search-stack.png)
