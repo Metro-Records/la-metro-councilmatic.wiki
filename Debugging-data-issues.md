@@ -23,7 +23,7 @@ Fixing a bug begins with identifying at which point the pipeline failed. The fol
 
 Every detail page logs the `ocd_id` to the console (or in the source view). Let's walk through an example. Visit the page for the [November 2018 Finance, Budget and Audit Commitee meeting](https://boardagendas.metro.net/event/finance-budget-and-audit-committee-8bffd562963b/), and open the console. You should see its OCD ID.
 
-![Open the Console](https://github.com/datamade/la-metro-councilmatic/tree/master/lametro/static/images/wiki/open_console.png)
+[[https://github.com/datamade/la-metro-councilmatic/tree/master/lametro/static/images/wiki/open_console.png]]
 
 ### Step 2. Visit the OCD API.
 
@@ -37,7 +37,7 @@ https://ocd.datamade.us/ocd-event/4b2ebe06-6e17-4602-846a-8bffd562963b
 
 The OCD API provides links to the Legistar API and web interface. For example, the above mentioned event has source urls listed like so: 
 
-![Source URLs](https://github.com/datamade/la-metro-councilmatic/tree/master/lametro/static/images/wiki/source_url.png)
+[[https://github.com/datamade/la-metro-councilmatic/tree/master/lametro/static/images/wiki/source_url.png]]
 
 Events scrape the Spanish language source (i.e., "api (sap)"), as well. In initial debugging, focus on the "api" and "web" sources – by visiting these links and checking that the data in Legistar appears as expected. Does it?
 
@@ -67,9 +67,9 @@ The scrapers work through the cooperation of several repos, and the bug fix may 
 
 Finally, you might consider the health of the OCD API hosted by DataMade. [`api.opencivicdata.org`](https://github.com/datamade/api.opencivicdata.org) is a Django project that makes the scraped data available online. It's highly unlikely that the bug lives here, unless the repo or one of its dependencies presents recent, impactful changes. 
 
-[Visit the Metro galaxy overview](overview.md) for detailed charts and descriptions of this network of repos. 
+[Visit the Metro galaxy overview](Overview) for detailed charts and descriptions of this network of repos. 
 
-If you need to manually trigger a scrape, then read about the process in the [Commands to know](commands.md) section.
+If you need to manually trigger a scrape, then read about the process in the [Commands to know](Commands-to-know) section.
 
 ### Step 5. Look at the Councilmatic database.
 
@@ -85,7 +85,7 @@ tail -100 /var/log/councilmatic/lametro-importdata.log
 
 As with the scraper, if the import seems to be running without error, then the bug may be harder to find. A good first question: what are the most recent changes in the `django-councilmatic` codebase (the import script, but also the data modeling)? could this have caused unusual behavior?
 
-If you need to manually trigger an import, then read about the process in the [Commands to know](commands.md) section.
+If you need to manually trigger an import, then read about the process in the [Commands to know](Commands-to-know) section.
 
 ### Step 6. Investigate the display logic.
 
