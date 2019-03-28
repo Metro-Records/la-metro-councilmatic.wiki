@@ -6,7 +6,7 @@ This guide provides information about the Metro data pipeline, debugging, and ot
 
 - [Overview](Overview)
 - [Debugging data issues](Debugging-data-issues)
-- [Commands to know](commands.md)
+- [Commands to know](Commands-to-know)
 - [Deployment paterns and practices](deployment.md)
 
 ### Authors
