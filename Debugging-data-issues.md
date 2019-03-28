@@ -21,7 +21,7 @@ Fixing a bug begins with identifying at which point the pipeline failed. The fol
 
 Every detail page logs the `ocd_id` to the console (or in the source view). Let's walk through an example. Visit the page for the [November 2018 Finance, Budget and Audit Commitee meeting](https://boardagendas.metro.net/event/finance-budget-and-audit-committee-8bffd562963b/), and open the console. You should see its OCD ID.
 
-[[https://github.com/datamade/la-metro-councilmatic/tree/master/lametro/static/images/wiki/open_console.png]]
+[[https://github.com/datamade/la-metro-councilmatic/raw/master/lametro/static/images/wiki/open_console.png]]
 
 ### Step 2. Visit the OCD API.
 
@@ -35,7 +35,7 @@ https://ocd.datamade.us/ocd-event/4b2ebe06-6e17-4602-846a-8bffd562963b
 
 The OCD API provides links to the Legistar API and web interface. For example, the above mentioned event has source urls listed like so: 
 
-[[https://github.com/datamade/la-metro-councilmatic/tree/master/lametro/static/images/wiki/source_url.png]]
+[[https://github.com/datamade/la-metro-councilmatic/raw/master/lametro/static/images/wiki/source_url.png]]
 
 Events scrape the Spanish language source (i.e., "api (sap)"), as well. In initial debugging, focus on the "api" and "web" sources – by visiting these links and checking that the data in Legistar appears as expected. Does it?
 
