@@ -8,8 +8,6 @@ If the bug-in-question feels like a familiar one, then read below about [recurri
 
 ## Identifying the point of failure
 
-[point to the charts in the overview that describe the data pipeline]
-
 Data travels along a complicated path to arrive in Metro Councilmatic. A disruption in the data pipeline can happen at four different points. 
 
 1. Legistar - the Legistar API or web interface displays inaccuracies, likely because Metro staff did not enter correct data 
