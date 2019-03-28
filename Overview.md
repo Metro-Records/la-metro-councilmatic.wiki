@@ -6,12 +6,12 @@
 
 2. upstream api.
 
-![upstream scrapers](https://github.com/datamade/la-metro-councilmatic/tree/master/lametro/static/images/wiki/upstream-scrapers.png)
+[[https://github.com/datamade/la-metro-councilmatic/raw/master/lametro/static/images/wiki/upstream-scrapers.png|alt=scrapers]]
 
 3. import data pipeline.
 
-![import data pipeline](https://github.com/datamade/la-metro-councilmatic/tree/master/lametro/static/images/wiki/import-data-pipeline.png)
+[[https://github.com/datamade/la-metro-councilmatic/raw/master/lametro/static/images/wiki/import-data-pipeline.png|alt=pipeline]]
 
 4. search.
 
-![search](https://github.com/datamade/la-metro-councilmatic/tree/master/lametro/static/images/wiki/search-stack.png)
+[[https://github.com/datamade/la-metro-councilmatic/raw/master/lametro/static/images/wiki/search-stack.png|alt=search]]
