@@ -2,7 +2,7 @@
 
 1. django app.
 
-![django councilmatic](https://github.com/datamade/la-metro-councilmatic/tree/master/lametro/static/images/wiki/django-councilmatic.png)
+[[https://github.com/datamade/la-metro-councilmatic/tree/master/lametro/static/images/wiki/django-councilmatic.png|django councilmatic]]
 
 2. upstream api.
 
