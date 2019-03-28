@@ -2,8 +2,7 @@
 
 1. django app.
 
-[[https://github.com/datamade/la-metro-councilmatic/tree/master/lametro/static/images/wiki/django-councilmatic.png|alt=djangocouncilmatic]]
-[[https://github.com/username/repository/blob/master/img/octocat.png|alt=octocat]]
+[[https://github.com/datamade/la-metro-councilmatic/raw/master/lametro/static/images/wiki/django-councilmatic.png|alt=djangocouncilmatic]]
 
 2. upstream api.
 
