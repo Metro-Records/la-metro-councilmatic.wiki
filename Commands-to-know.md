@@ -9,7 +9,7 @@ The Metro data pipeline depends on crontasks, i.e., regularly scheduled processe
 * [scrapers-us-municipal cron](https://github.com/datamade/scrapers-us-municipal/blob/master/scripts/scrapers-us-municipal-crontask)
 * [Councilmatic cron](https://github.com/datamade/la-metro-councilmatic/blob/master/scripts/lametro-crontasks)
 
-The crontasks log every scrape, import, cache refresh, document conversion, and Solr update. These logs help us maintain reliable records of our data pipeline – something particularly meaningful [when the pipeline fails](debugging.md). Manually executed commands should be recorded, too. Ideally, the command output should be preserved in the same log that the crontasks point to. 
+The crontasks log every scrape, import, cache refresh, document conversion, and Solr update. These logs help us maintain reliable records of our data pipeline – something particularly meaningful [when the pipeline fails](Debugging). Manually executed commands should be recorded, too. Ideally, the command output should be preserved in the same log that the crontasks point to. 
 
 ```
 # example
