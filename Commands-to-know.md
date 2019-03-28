@@ -23,7 +23,7 @@ Notably, we do not place logs in the `/tmp` directory, because it gets wiped whe
 
 Running the scrapers can be simple or fairly involved. You can run full scrapes or "windowed" scrapes; you can run scrapes at faster or slower rates; you can run scrapes for all data or just bills, events, or people (oh, my). 
 
-**Note!** The Metro scrapers on the server run at different intervals, depending on the day. [The crontask file includes the details](https://github.com/datamade/scrapers-us-municipal/blob/master/scripts/scrapers-us-municipal-crontask#L12). (Learn how to decipher the specifics of crontasks with [the beloved crontab guru](https://crontab.guru/).) Roughly, the scrapers: 
+**Note!** The Metro scrapers on the server run at different intervals, depending on the day. [The crontab includes the details](https://github.com/datamade/scrapers-us-municipal/blob/master/scripts/scrapers-us-municipal-crontask). (Learn how to decipher the specifics of crontasks with [the beloved crontab guru](https://crontab.guru/).) Roughly, the scrapers: 
 * run a full scrape every night
 * scrape recently updated events and bills, four times per hour, Saturday through Friday morning
 * scrape all bills and events twice per hour on Friday evenings  
