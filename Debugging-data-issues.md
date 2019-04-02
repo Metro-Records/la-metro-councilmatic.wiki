@@ -65,7 +65,7 @@ The scrapers work through the cooperation of several repos, and the bug fix may 
 
 Finally, you might consider the health of the OCD API hosted by DataMade. [`api.opencivicdata.org`](https://github.com/datamade/api.opencivicdata.org) is a Django project that makes the scraped data available online. It's highly unlikely that the bug lives here, unless the repo or one of its dependencies presents recent, impactful changes. 
 
-[Visit the Metro galaxy overview](Overview) for detailed charts and descriptions of this network of repos. 
+[Visit the Metro galaxy overview](An-overview) for detailed charts and descriptions of this network of repos. 
 
 If you need to manually trigger a scrape, then read about the process in the [Commands to know](Commands-to-know) section.
 
