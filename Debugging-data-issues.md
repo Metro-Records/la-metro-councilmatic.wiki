@@ -71,7 +71,7 @@ If you need to manually trigger a scrape, then read about the process in the [Co
 
 ### Step 5. Look at the Councilmatic database.
 
-Shell inside the `metro-councilmatic` server (`ssh ubuntu@lametro.datamade.us`). Query the database, and look for data inaccuracies. You can do this via postgres (database: `lametro`) or the Django shell: it's depends on the nature of the data problem, and your personal preferences. Is the data in the database?
+Shell inside the `metro-councilmatic` server (`ssh ubuntu@lametro.datamade.us`). Query the database, and look for data inaccuracies. You can do this via postgres (database: `lametro` for production or `lametro_staging`) or the Django shell: it's depends on the nature of the data problem, and your personal preferences. Is the data in the database?
 
 It is! Great, move on to the next step.
 
