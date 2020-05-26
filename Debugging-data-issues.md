@@ -13,7 +13,7 @@ Many issues can arise in the Metro galaxy, from the shallowest part of the front
 
 ## Categories of failure
 
-This section expounds on common culprits in our two categories of failure: missing data and incorrect data. The culprits are ordered from most to least likely, therefore we suggest moving through each section in order until you identify the issue.
+This section expounds on common culprits in our three categories of failure: missing data, incorrect data, and issues with metadata. The culprits are ordered from most to least likely, therefore we suggest moving through the category relevant to your problem in order until you identify the issue.
 
 ### Data is missing
 
