@@ -76,7 +76,7 @@ If Metro reports that data is incorrect, follow [our documentation for viewing a
 
 #### Metro has deleted data from Legistar
 
-(`pupa`, our scraping framework, [doesn't know how to identify information that has been deleted](https://github.com/opencivicdata/pupa/issues/295).) Sometimes, we scrape information that Metro later removes. If this happens, follow [this gist](https://gist.github.com/reginafcompton/2cb4d690c0253a22305929a334753959) to remove the deleted data from the OCD API, Councilmatic database, and (for bills) the Solr index.
+`pupa`, our scraping framework, [doesn't know how to identify information that has been deleted](https://github.com/opencivicdata/pupa/issues/295). Sometimes, we scrape information that Metro later removes. If this happens, follow [this gist](https://gist.github.com/reginafcompton/2cb4d690c0253a22305929a334753959) to remove the deleted data from the OCD API, Councilmatic database, and (for bills) the Solr index.
 
 #### Deeper issues
 
