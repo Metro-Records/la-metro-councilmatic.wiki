@@ -1,8 +1,8 @@
 # Deployment
 
-DataMade hosts a [staging version](https://lametro.datamade.us/) and [production version](https://boardagendas.metro.net/) of Metro Councilmatic. 
+DataMade hosts a [staging version](https://lametro-upgrade.datamade.us/) and [production version](https://boardagendas.metro.net/) of Metro Councilmatic.
 
-Both sites reside on the [`metro-councilmatic` server](https://github.com/datamade/server-metro-councilmatic), an EC2 instance spun up in late 2018, after [the original Councilmatic server ran out of diskspace](https://github.com/datamade/devops/issues/55). Metro developers should be able to shell into this server, e.g., [for executing management commands](Commands-to-know). If you cannot, then talk to your friendly DataMade devops team.
+Both sites reside on the [`LA Metro Councilmatic - Upgrade` server](https://github.com/datamade/server-la-metro-councilmatic-upgrade/). Metro developers should be able to shell into this server, e.g., [for executing management commands](Commands-to-know). If you cannot, then talk to your friendly DataMade devops team.
 
 ### Patterns and practices
 
@@ -19,4 +19,4 @@ These practices have exceptions, of course, particularly, if Metro needs an urge
 
 Deployments rarely require special intervention or deviation from the standard CodeDeploy pipeline. Only one aspect of Metro Councilmatic requires attention upon deployment: regenerating the Solr schema. It is necessary to regenerate the schema (or in other words, rebuild the Solr index) whenever the schema  or `search_indexes.py` changes.
 
-[The README contains comprehensive, step-by-step instructions on how to handle changes to the Solr schema.](https://github.com/datamade/la-metro-councilmatic#regenerate-solr-schema) Notably, you must remove and rebuild the Solr containers, since the deployment scripts do not (cannot) handle this step. 
+[The README contains comprehensive, step-by-step instructions on how to handle changes to the Solr schema.](https://github.com/datamade/la-metro-councilmatic#regenerate-solr-schema) Notably, you must remove and rebuild the Solr containers, since the deployment scripts do not (cannot) handle this step.
