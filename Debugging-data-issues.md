@@ -40,7 +40,7 @@ grep CRON /var/log/syslog | grep metro
 
 On Fridays, you should _not_ see a line like `CMD (/usr/bin/flock /tmp/metrobills.lock /usr/bin/flock /tmp/metroevents.lock $APPDIR/scripts/lametro/full-scrape.sh >> /tmp/lametro.log)`.
 
-If you see a full scrape running on Friday, you can [follow our documentation on commands to know](Commands-to-know.md) to trigger a smaller scrape. Be sure to specify a `--datadir` so your windowed scrape does not remove the scraped data from the full scrape!
+If you see a full scrape running on Friday, you can [follow our documentation on commands to know](https://github.com/datamade/la-metro-councilmatic/wiki/Commands-to-know) to trigger a smaller scrape. Be sure to specify a `--datadir` so your windowed scrape does not remove the scraped data from the full scrape!
 
 Alternatively, you can wait until the full scrape completes (likely, in the wee hours of the morning) – the next windowed scrape should capture the missing change. If it doesn't, follow the above documentation to trigger a smaller scrape.
 
@@ -53,7 +53,7 @@ If scrapes are running, by far the most common source of issues is the scraper f
 
 Taken together, these strategies _should_ ensure that any change appears on the Metro site within an hour of being made, however edge cases can happen!
 
-To determine whether timestamps are causing the problem, follow [our documentation for viewing an entity](#view-an-entity-in-the-councilmatic-database) to ascertain when an entity was last updated in the Councilmatic database and compare it to [the timestamps we consider](https://docs.google.com/document/d/1LjZ61g4s-eiP-aWo4GVoOv27SF7iZ8npLV6Gg9b_BsI/edit?usp=sharing) in windowed scrapes. If the entity has not been updated in Councilmatic since the latest timestamp in the Legistar API, [follow our documentation on commands to know](Commands-to-know.md) to run a broader scrape (for events) or a targeted scrape (for bills).
+To determine whether timestamps are causing the problem, follow [our documentation for viewing an entity](#view-an-entity-in-the-councilmatic-database) to ascertain when an entity was last updated in the Councilmatic database and compare it to [the timestamps we consider](https://docs.google.com/document/d/1LjZ61g4s-eiP-aWo4GVoOv27SF7iZ8npLV6Gg9b_BsI/edit?usp=sharing) in windowed scrapes. If the entity has not been updated in Councilmatic since the latest timestamp in the Legistar API, [follow our documentation on commands to know](https://github.com/datamade/la-metro-councilmatic/wiki/Commands-to-know) to run a broader scrape (for events) or a targeted scrape (for bills).
 
 #### Deeper problems
 
@@ -136,7 +136,7 @@ N/A
 
 **Past issues:**
 
-- Removing data from the database, without removing it from the search index, will cause this command to fail. Likewise, if board reports are indexed, but are then toggled to private, they won't be removed from the search index, also causing this command to fail. If you are seeing this error, see [our documentation on Commands to know](Commands-to-know.md) for the command on how to rebuild the index. This should take around five minutes.
+- Removing data from the database, without removing it from the search index, will cause this command to fail. Likewise, if board reports are indexed, but are then toggled to private, they won't be removed from the search index, also causing this command to fail. If you are seeing this error, see [our documentation on Commands to know](https://github.com/datamade/la-metro-councilmatic/wiki/Commands-to-know) for the command on how to rebuild the index. This should take around five minutes.
 
 ## Inspecting data and logs
 
