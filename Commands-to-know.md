@@ -1,18 +1,6 @@
 # Commands to know
 
-The LA metro galaxy comes with several CLI commands and their various options. This section identifies some of the most significant commands, how to use them, where to execute them, and [where to log the output](#logs).
-
-The Metro data pipeline, both scrapes and management commands to perform subsequent ETL, are managed by our Metro Airflow instance, located at https://la-metro-dashboard.datamade.us. Consult the DataMade LastPass for login credentials. (Search `metro-support@datamade.us` in our shared folder!)
-
-The dashboard lives on GitHub, here: https://github.com/datamade/la-metro-dashboard
-
-Apache maintains thorough documentation of [core concepts](http://airflow.apache.org/docs/stable/concepts.html), as well as [navigating the UI](http://airflow.apache.org/docs/stable/ui.html). If you've never used Airflow before, these are great resources to start with!
-
-## Logs
-
-The dashboard has DAGs corresponding to the full overnight scrape, windowed scrapes, fast full scrapes, and hourly processing. To view the logs associated with tasks in a particular DAG, click the name of the DAG to go to the Tree View, which shows you the last 24 runs of the DAG. Then, click the box associated with the task for which you'd like the view the logs. This will pop open a window containing, among other things, a link to the logs. Click the link to view the logs!
-
-![View the logs for the most recent `convert_attachment_text` run](https://i.imgur.com/MSTc4O0.gif)
+The LA metro galaxy comes with several CLI commands and their various options. This section identifies some of the most significant commands, how to use them and where to execute them.
 
 ## Scraping data from Legistar
 
