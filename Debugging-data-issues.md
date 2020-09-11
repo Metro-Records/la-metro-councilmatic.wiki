@@ -8,6 +8,7 @@ Many issues can arise in the Metro galaxy, from the shallowest part of the front
 - [Data is incorrect](#data-is-incorrect)
 - [Something is amiss with metadata](#something-is-amiss-with-metadata) (packets, cached documents, search index)
 - Appendices
+    - [More on Airflow](#more-on-airflow)
     - [View an entity in the Councilmatic database](#view-an-entity-in-the-councilmatic-database)
     - [Inspect the scraper logs](#inspect-the-scraper-logs)
 
@@ -25,30 +26,19 @@ Common exceptions include `OperationalError`, which indicates that something wen
 
 If you don't see an issue in Sentry, but you have reason to believe there was an error (or that our integration with Sentry is faulty), you can [follow our documentation for finding errors in the scraper logs](#inspect-the-scraper-logs).
 
-If there is not an error in Sentry or in the scraper logs, then the scrape ran.
+If there is not an error in Sentry or in the scraper logs, then the scrape ran. 
 
 #### Scraping collisions
 
-Most support issues in recent memory have had to do with data failing to appear because [our regularly scheduled full scrape has prevented the fast full scrapes from running at the top of every hour](https://github.com/datamade/scrapers-us-municipal/issues/38). We have stopped running the full scrape on Fridays (that is, [early Saturday morning in UTC time](https://github.com/datamade/scrapers-us-municipal/pull/50)) to mitigate this class of issue.
+Most support issues in recent memory have had to do with data failing to appear because [our regularly scheduled full scrape has prevented the fast full scrapes from running at the top of every hour](https://github.com/datamade/scrapers-us-municipal/issues/38). We have stopped running the full scrape on Fridays (that is, [early Saturday morning in UTC time](https://github.com/datamade/scrapers-us-municipal/pull/50)) to mitigate this class of issue. 
 
-You can verify that scrapes are running by searching the system log on the OCD server:
-
-```bash
-ssh ubuntu@ocd.datamade.us  # It can take a moment to connect - be patient!
-grep CRON /var/log/syslog | grep metro
-```
-
-On Fridays, you should _not_ see a line like `CMD (/usr/bin/flock /tmp/metrobills.lock /usr/bin/flock /tmp/metroevents.lock $APPDIR/scripts/lametro/full-scrape.sh >> /tmp/lametro.log)`.
-
-If you see a full scrape running on Friday, you can [follow our documentation on commands to know](https://github.com/datamade/la-metro-councilmatic/wiki/Commands-to-know) to trigger a smaller scrape. Be sure to specify a `--datadir` so your windowed scrape does not remove the scraped data from the full scrape!
-
-Alternatively, you can wait until the full scrape completes (likely, in the wee hours of the morning) – the next windowed scrape should capture the missing change. If it doesn't, follow the above documentation to trigger a smaller scrape.
+Moreover, the transition to Airflow has eliminated the problem of collisions, since we run scraping tasks in containers. 
 
 #### Inaccurate timestamps in the Legistar API
 
 If scrapes are running, by far the most common source of issues is the scraper failing to capture changes to a bill or event. The root issue is that we rely on timestamps that should indicate an update to determine which bills and events to scrape. In reality, these timestamps do not always update when a change is made to an event or bill in Legistar. We have a couple of strategies to get around this:
 
-1. During [the Friday support window](https://github.com/datamade/scrapers-us-municipal/blob/013994235c91003acffafddf998847b161f369dd/scripts/la-metro-crontask#L38-L55), we scrape all events and bills at the top of every hour.
+1. During [the Friday support window](https://github.com/datamade/la-metro-dashboard/blob/ac416e5e03f6a97fb9b0c6112093c679cefb0d1c/dags/constants.py#L41-L59), we scrape all events and bills at the top of every hour.
 2. When we run windowed scrapes, we scrape all events and bills with timestamps within _or after_ the given window. This is because upcoming events and bills are the ones that are most likely to change. For example, a scrape with a one-hour window will scrape any events that have changed in the past hour, plus any events with a future start date. Here is [a complete list of the timestamps we consider](https://docs.google.com/document/d/1LjZ61g4s-eiP-aWo4GVoOv27SF7iZ8npLV6Gg9b_BsI/edit?usp=sharing) when scraping events and bills.
 
 Taken together, these strategies _should_ ensure that any change appears on the Metro site within an hour of being made, however edge cases can happen!
@@ -65,6 +55,10 @@ The scrapers work through the cooperation of several repos, and the bug fix may 
 - [`datamade/scrapers-us-municipal/tree/master/scripts`](https://github.com/datamade/scrapers-us-municipal/tree/master/scripts) is our fork of the scrapers and contains the crontab that schedules scrapes and the scripts that define them. If you need to change the scheduling of scrapes, create a PR against this repo.
 - [`opencivicdata/python-legistar-scraper/tree/master/legistar`](https://github.com/opencivicdata/python-legistar-scraper/tree/master/legistar) contains the `LegistarScraper` and `LegistarAPIScraper` variants, from which the Metro scrapers inherit. If you need to patch the Legistar scraping code, create a PR against this repo.
 - All scrapers depend on [the `pupa` framework](https://github.com/opencivicdata/pupa) for scraping and importing data using the OCD standard. In the unlikely event that you need to patch `pupa`, create a fork, then submit a PR against this repo.
+
+N.b., the Airflow instance is configured to use images built from the latest version of the scraper code. [Read more on that here](https://github.com/datamade/la-metro-dashboard#application-dependencies).
+
+If you make relevant changes to a dependency of the scrapers (e.g., `pupa` or `python-legistar`), you need to [tag a new release of the scrapers](https://github.com/datamade/scrapers-us-municipal/#deploying-changes) so the change is captured in the scraper image in DockerHub.
 
 ### Data is incorrect
 
@@ -86,9 +80,13 @@ Base models and view logic are defined in [django-councilmatic](https://github.c
 
 Metro makes a number of customizations to the models and view logic in this repository. Consult [the most recent release](https://github.com/datamade/la-metro-councilmatic/releases) to view the code that's deployed to production.
 
+N.b., the Airflow instance is configured to use images built from the latest version of the Metro application code. [Read more on that here](https://github.com/datamade/la-metro-dashboard#application-dependencies).
+
+If you make relevant changes to a dependency of the application (e.g., `django-councilmatic`), you need to update the dependency in the application and [tag a new release of the app](https://github.com/datamade/la-metro-councilmatic/releases) so the change is captured in the scraper image in DockerHub.
+
 ### Something is amiss with metadata
 
-Metro performs a series of ETL tasks against its database. You can view the full pipeline [here](https://github.com/datamade/la-metro-councilmatic/blob/master/scripts/lametro-crontasks).
+Metro performs a series of ETL tasks against its database. You can view the full pipeline [here](https://github.com/datamade/la-metro-dashboard/blob/master/dags/hourly_processing.py).
 
 Failures the ETL pipeline might have a corresponding issue [in the `la-metro-councilmatic` Sentry project](https://sentry.io/organizations/datamade/issues/?project=2131912), however sometimes steps run without failing but don't generate the desired result. Read on for more on each step of the pipeline, plus past failures and their resolutions.
 
@@ -127,7 +125,7 @@ N/A
 
 **Past issues:**
 
-- [Failures to update the index fail silently](https://github.com/datamade/la-metro-councilmatic/issues/535). Migrating to a new server in the upgrade bought us some time, so this should not become an issue again for a while, but it's an outstanding problem, i.e., something to be aware of, nonetheless.
+- [Failures to update the index fail silently](https://github.com/datamade/la-metro-councilmatic/issues/535). We have updated the Haystack config to raise Solr errors immediately, and we've also increased the heap space allowed to the production Solr instance, so this should be taken care of. If Solr errors recur, and you see log messages about heap space, shell into the Councilmatic server and restart the production Solr instance: `sudo docker restart lametro-production-solr`. Then, switch over to the application directory, and rebuild the index!
 
 #### `data_integrity`
 
@@ -137,8 +135,17 @@ N/A
 **Past issues:**
 
 - Removing data from the database, without removing it from the search index, will cause this command to fail. Likewise, if board reports are indexed, but are then toggled to private, they won't be removed from the search index, also causing this command to fail. If you are seeing this error, see [our documentation on Commands to know](https://github.com/datamade/la-metro-councilmatic/wiki/Commands-to-know) for the command on how to rebuild the index. This should take around five minutes.
+- Scrapes and indexing happen independently of each other, so sometimes new bills are added while indexing happens, causing an exception to be raised. In general, it's good practice to wait for this exception to be raised twice before taking action.
 
 ## Inspecting data and logs
+
+### More on Airflow
+
+The Metro data pipeline, both scrapes and management commands to perform subsequent ETL, are scheduled and run by our Metro Airflow instance, located at https://la-metro-dashboard.datamade.us. Consult the DataMade LastPass for login credentials. (Search `metro-support@datamade.us` in our shared folder!)
+
+The dashboard lives on GitHub, here: https://github.com/datamade/la-metro-dashboard
+
+Apache maintains thorough documentation of [core concepts](http://airflow.apache.org/docs/stable/concepts.html), as well as [navigating the UI](http://airflow.apache.org/docs/stable/ui.html). If you've never used Airflow before, these are great resources to start with!
 
 ### View an entity in the Councilmatic database
 
@@ -207,14 +214,23 @@ Events have Spanish language sources (e.g., "api (sap)"), as well. In initial de
 
 **🚨 Note:** The timestamps in the scraper logs are in Chicago local time!
 
-If you have reason to believe the scrape has failed, but you don't see an exception in Sentry, you can make double sure by searching the scraper logs for errors. Shell into the OCD server, then search for exceptions, like so:
+If you have reason to believe the scrape has failed, but you don't see an exception in Sentry, you can make double sure by consulting the logs for the scraping DAGs [in the dashboard](https://la-metro-dashboard.datamade.us).
 
-```bash
-ssh ubuntu@ocd.datamade.us  # It can take a moment to connect - be patient!
-grep -i sentry -B 25 -A 5 /tmp/lametro.log
-```
+#### Confirming the scrape ran
 
-If there has been an error, `grep` should return results that look something like this:
+To confirm the scrape ran, click the name of a DAG to pull up the tree view, which will display the status of the last 25 DAG runs.
+
+![windowed_bill_scraping DAG tree view](https://i.imgur.com/9NDdEpy.png)
+
+Note that the scraping DAGs employ [branch operators](https://airflow.apache.org/docs/stable/concepts.html?highlight=branch#branching) to determine what kind of scraping task to run. Be sure to look closely to verify that the task you're expecting is green (succeeded), not pink (skipped).
+
+#### Verifying whether an error occurred
+
+The dashboard has DAGs corresponding to the full overnight scrape, windowed scrapes, fast full scrapes, and hourly processing. To view the logs associated with tasks in a particular DAG, click the name of the DAG to go to the Tree View, which shows you the last 24 runs of the DAG. Then, click the box associated with the task for which you'd like the view the logs. This will pop open a window containing, among other things, a link to the logs. Click the link to view the logs!
+
+![View the logs for the most recent `convert_attachment_text` run](https://i.imgur.com/MSTc4O0.gif)
+
+If there has been an error, the logs for the implicated task should contain something like this:
 
 ```
 import memberships...
