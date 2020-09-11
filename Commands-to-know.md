@@ -2,34 +2,29 @@
 
 The LA metro galaxy comes with several CLI commands and their various options. This section identifies some of the most significant commands, how to use them, where to execute them, and [where to log the output](#logs).
 
+The Metro data pipeline, both scrapes and management commands to perform subsequent ETL, are managed by our Metro Airflow instance, located at https://la-metro-dashboard.datamade.us. Consult the DataMade LastPass for login credentials. (Search `metro-support@datamade.us` in our shared folder!)
+
+The dashboard lives on GitHub, here: https://github.com/datamade/la-metro-dashboard
+
+Apache maintains thorough documentation of [core concepts](http://airflow.apache.org/docs/stable/concepts.html), as well as [navigating the UI](http://airflow.apache.org/docs/stable/ui.html). If you've never used Airflow before, these are great resources to start with!
+
 ## Logs
 
-The Metro data pipeline depends on crontasks, i.e., regularly scheduled processes that occur on the servers. We keep these under version control, and so, you can easily reference them:
+The dashboard has DAGs corresponding to the full overnight scrape, windowed scrapes, fast full scrapes, and hourly processing. To view the logs associated with tasks in a particular DAG, click the name of the DAG to go to the Tree View, which shows you the last 24 runs of the DAG. Then, click the box associated with the task for which you'd like the view the logs. This will pop open a window containing, among other things, a link to the logs. Click the link to view the logs!
 
-* [scrapers-us-municipal cron](https://github.com/datamade/scrapers-us-municipal/blob/master/scripts/scrapers-us-municipal-crontask)
-* [Councilmatic cron](https://github.com/datamade/la-metro-councilmatic/blob/master/scripts/lametro-crontasks)
-
-The crontasks log every scrape, import, cache refresh, document conversion, and Solr update. These logs help us maintain reliable records of our data pipeline – something particularly meaningful [when the pipeline fails](Debugging-data-issues). Manually executed commands should be recorded, too. Ideally, the command output should be preserved in the same log that the crontasks point to.
-
-```
-# example
-# 2>&1 silences command output and redirects it to the specified location
-python manage.py import_data >> /var/log/councilmatic/lametro-importdata.log 2>&1
-```
-
-Notably, we do not place logs in the `/tmp` directory, because it gets wiped when the server reboots. This happens very, very rarely, but when it does, the logs carry great significance for debugging.
+![View the logs for the most recent `convert_attachment_text` run](https://i.imgur.com/MSTc4O0.gif)
 
 ## Scraping data from Legistar
 
 Running the scrapers can be simple or fairly involved. You can run full scrapes or "windowed" scrapes; you can run scrapes at faster or slower rates; you can run scrapes for all data or just bills, events, or people (oh, my).
 
-**Note!** The Metro scrapers on the server run at different intervals, depending on the day. [The crontab includes the details](https://github.com/datamade/scrapers-us-municipal/blob/master/scripts/la-metro-crontask). (Learn how to decipher the specifics of crontasks with [the beloved crontab guru](https://crontab.guru/).)
+**Note!** The Metro scrapers on the server run at different intervals, depending on the day. Consult the schedule for each scraping DAG [in the dashboard](https://la-metro-dashboard.datamade.us/). (Learn how to decipher cron scheduling syntax with [our beloved crontab guru](https://crontab.guru/).)
 
-Sometimes, you may need to run a scrape on the server to assist with debugging ventures. If so, then consider the below commands.
+Sometimes, you may need to run a scrape to debug, or simply capture data more quickly. You can trigger windowed scrapes, fast full scrapes, and hourly processing via the dashboard, by clicking the "Trigger DAG" button in the dashboard.
 
-**Hold on!** What about the commands auto-executed via cronjobs? You do not want a cronjob to collide with a manual run of the scraper: such collisions can raise an IntegrityError or other database issues, which will necessitate redoing the scraper (...and placing your palm firmly on your forehead). A scrape may take longer than 15 minutes, e.g., a scrape for all bills: if so, you should consider turning off the crons, [via a pull request](https://github.com/datamade/scrapers-us-municipal/pull/20), before executing these commands on the server. However, scraping all bills from the last two days, for example, should be relatively fast. Leave the crons on for a scrape of this size.
+![Trigger a DAG](https://i.imgur.com/8PcQWyb.png)
 
-All right. First, get situated on the server.
+If you need to run a more specific command, you may need to shell into the server. If so, then consider the below commands.
 
 ```bash
 # shell into the server
@@ -45,48 +40,52 @@ Then, run the appropriate command.
 
 ```bash
 # scrape all recently updated data
-pupa update lametro
+SHARED_DB=TRUE DATABASE_URL=postgis://datamade@3.93.9.229/lametro pupa update lametro
 
-# scrape all recently updated data, but used cached pages
-# avoid fastmode for larger scrapes, since you risk scraping out-of-date data
-# instead, use the `rpm` option (see below)
-pupa update lametro --fastmode
-
-# scrape all recently updated data, and move as quickly as possible (but do not use cache)
-pupa update lametro --rpm=0
+# scrape all recently updated data, and move as quickly as possible
+SHARED_DB=TRUE DATABASE_URL=postgis://datamade@3.93.9.229/lametro pupa update lametro --rpm=0
 ```
 
 ```bash
 # scrape bills updated in the last 28 days
 # https://github.com/opencivicdata/scrapers-us-municipal/blob/master/lametro/bills.py#L97
-pupa update lametro bills
+SHARED_DB=TRUE DATABASE_URL=postgis://datamade@3.93.9.229/lametro pupa update lametro bills
 
 # scrape all bills
-pupa update lametro bills window=0
+SHARED_DB=TRUE DATABASE_URL=postgis://datamade@3.93.9.229/lametro pupa update lametro bills window=0
 
-# scrape bills updated in the last 7 days, using cached pages
-pupa update lametro bills window=7 --fastmode
+# scrape bills updated in the last 7 days, as quickly as possible
+SHARED_DB=TRUE DATABASE_URL=postgis://datamade@3.93.9.229/lametro pupa update lametro bills window=7 --rpm=0
 ```
 
 ```bash
 # scrape all events
 # https://github.com/opencivicdata/scrapers-us-municipal/blob/master/lametro/events.py#L139
-pupa update lametro events
+SHARED_DB=TRUE DATABASE_URL=postgis://datamade@3.93.9.229/lametro pupa update lametro events
 
 # scrape events updated in the last 7 days
-pupa update lametro events window=7
+SHARED_DB=TRUE DATABASE_URL=postgis://datamade@3.93.9.229/lametro pupa update lametro events window=7
 ```
 
 ```bash
 # scrape all people
 # the people scraper does not have a "window" argument
 # but instead determines which people to update by looking at those visible on the web interface
-pupa update lametro people
+SHARED_DB=TRUE DATABASE_URL=postgis://datamade@3.93.9.229/lametro pupa update lametro people
 ```
 
 ## Other commands
 
-Metro Councilmatic runs additional processes on the data, after it gets imported to the database. The commands below address the sundry data needs of the Metro system.
+Metro Councilmatic runs additional processes on the data, after it gets imported to the database. As mentioned above, you can trigger `hourly_processing` in the Metro dashboard to run all of these commands in one go. (Repeat runs are not a big deal, so this is generally the best option, unless you need to append specific options.)
+
+If you do need to run a particular management command, read on for more information about the commands that comprise `hourly_processing` (and don't forget to shell into the Councilmatic server and get situated first.)
+
+```bash
+ssh ubuntu@boardagendas.metro.net
+sudo su - datamade
+cd lametro
+source ~/.virtualenvs/lametro/bin/activate
+```
 
 **Refresh the Property Image Cache.** Metro caches PDFs of board reports and event agendas. [This can raise issues.](https://github.com/datamade/la-metro-councilmatic/issues/347) The [`refresh_pic` management command](https://github.com/datamade/django-councilmatic/blob/master/councilmatic_core/management/commands/refresh_pic.py) refreshes the document cache ([an S3 bucket connected to Metro Councilmatic via `property-image-cache`](https://github.com/datamade/property-image-cache)) by deleting potentially out-of-date versions of board reports and agendas.
 
@@ -137,4 +136,4 @@ python manage.py update_index --noinput
 python manage.py data_integrity >> /var/log/councilmatic/lametro-integrity.log 2>&1
 ```
 
-Appropriately, `data_integrity` executes at the very end of the crontab, a (usually) happy conclusion to the marching progression of Metro commands.
+Appropriately, `data_integrity` executes at the very end of the `hourly_processing` DAG, a (usually) happy conclusion to the marching progression of Metro commands.
