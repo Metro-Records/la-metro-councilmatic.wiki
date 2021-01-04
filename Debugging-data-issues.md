@@ -70,7 +70,23 @@ If Metro reports that data is incorrect, follow [our documentation for viewing a
 
 #### Metro has deleted data from Legistar
 
-`pupa`, our scraping framework, [doesn't know how to identify information that has been deleted](https://github.com/opencivicdata/pupa/issues/295). Sometimes, we scrape information that Metro later removes. If this happens, follow [this gist](https://gist.github.com/reginafcompton/2cb4d690c0253a22305929a334753959) to remove the deleted data from the OCD API, Councilmatic database, and (for bills) the Solr index.
+`pupa`, our scraping framework, [doesn't know how to identify information that has been deleted](https://github.com/opencivicdata/pupa/issues/295). Sometimes, we scrape information that Metro later removes. 
+
+If this happens for a bill or event, follow [this gist](https://gist.github.com/reginafcompton/2cb4d690c0253a22305929a334753959) to remove the deleted data from the OCD API, Councilmatic database, and (for bills) the Solr index.
+
+If this happens for a membership, shell into the server and remove the membership through the ORM. It's easiest to get at this through the relevant person, e.g.,
+
+```python
+from lametro.models import *
+LAMetroPerson.objects.get(family_name='Mitchell')
+<LAMetroPerson: Holly Mitchell>
+LAMetroPerson.objects.get(family_name='Mitchell').memberships.filter(organization__name__endswith='Committee')
+<QuerySet [<Membership: Holly Mitchell in Operations, Safety, and Customer Experience Committee (Member)>, <Membership: Holly Mitchell in Finance, Budget and Audit Committee (Member)>]>
+LAMetroPerson.objects.get(family_name='Mitchell').memberships.filter(organization__name__endswith='Committee').count()
+2
+LAMetroPerson.objects.get(family_name='Mitchell').memberships.filter(organization__name__endswith='Committee').delete()
+(2, {'lametro.Membership': 2})
+```
 
 #### Deeper issues
 
