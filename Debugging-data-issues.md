@@ -173,15 +173,18 @@ Every detail page logs the `ocd_id` to the console (or in the source view). Let'
 
 #### Retrieve the entity in the Django shell
 
-Shell into the Metro server and open a Django shell.
+Shell into a running instance of LA Metro Councilmatic using either the Heroku CLI:
 
 ```bash
-ssh ubuntu@boardagendas.metro.net
-sudo su - datamade
-cd lametro
-source ~/.virtualenvs/lametro/bin/activate
-python manage.py shell
+heroku login
+heroku ps:exec --app=lametro-councilmatic-staging
 ```
+
+or Heroku's web-based console:
+
+<img width="717" alt="Screenshot 2024-08-06 at 1 34 59 PM" src="https://github.com/user-attachments/assets/5ba3ff96-0b26-4447-9683-5d59521ec9b7">
+
+with `python manage.py shell`.
 
 Retrieve the problematic entity using its OCD ID.
 
