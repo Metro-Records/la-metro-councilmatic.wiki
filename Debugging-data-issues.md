@@ -20,7 +20,7 @@ This section expounds on common culprits in our three categories of failure: mis
 
 #### Scrape failures
 
-Our scrapers are brittle by design, i.e., they will generally fail if they try to ingest data that is formatted incorrectly. If there has been a scrape failure, there should be a corresponding exception in [the `scrapers-us-municipal` project in Sentry](https://sentry.io/organizations/datamade/issues/?project=56420).
+Our scrapers are brittle by design, i.e., they will generally fail if they try to ingest data that is formatted incorrectly. If there has been a scrape failure, there should be a corresponding exception in [the `scrapers-lametro` project in Sentry](https://datamade.sentry.io/projects/scrapers-lametro/?project=4504447849201664).
 
 Common exceptions include `OperationalError`, which indicates that something went awry with the database (e.g., not enough disk space) and `ScraperError`, which indicates a particular issue with the one of the scrapers.
 
@@ -51,8 +51,8 @@ If the scrapes and ETL pipeline are running as expected, but data is missing, th
 
 The scrapers work through the cooperation of several repos, and the bug fix may require investigating one or more of these repos.
 
-- [`opencivicdata/scrapers-us-municipal/tree/master/lametro`](https://github.com/opencivicdata/scrapers-us-municipal/tree/master/lametro) contains Metro-specific code for the `Bill`, `Event`, and `Person` scrapers. If you need to patch the scraper code, create a PR against this repo.
-- [`datamade/scrapers-us-municipal/tree/master/scripts`](https://github.com/datamade/scrapers-us-municipal/tree/master/scripts) is our fork of the scrapers and contains the crontab that schedules scrapes and the scripts that define them. If you need to change the scheduling of scrapes, create a PR against this repo.
+- [`Metro-Records/scrapers-lametro`](https://github.com/Metro-Records/scrapers-lametro) contains Metro-specific code for the `Bill`, `Event`, and `Person` scrapers. If you need to patch the scraper code, create a PR against this repo.
+- [`Metro-Records/la-metro-dashboard`](https://github.com/Metro-Records/la-metro-dashboard) is the Airflow app that schedules scrapes and the scripts that define them. If you need to change the scheduling of scrapes, create a PR against this repo.
 - [`opencivicdata/python-legistar-scraper/tree/master/legistar`](https://github.com/opencivicdata/python-legistar-scraper/tree/master/legistar) contains the `LegistarScraper` and `LegistarAPIScraper` variants, from which the Metro scrapers inherit. If you need to patch the Legistar scraping code, create a PR against this repo.
 - All scrapers depend on [the `pupa` framework](https://github.com/opencivicdata/pupa) for scraping and importing data using the OCD standard. In the unlikely event that you need to patch `pupa`, create a fork, then submit a PR against this repo.
 
